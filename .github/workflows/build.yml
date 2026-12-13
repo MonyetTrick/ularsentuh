@@ -16,7 +16,7 @@ jobs:
           pip install python-for-android cython==0.29.33
           python3 -m pip install --break-system-packages cython==0.29.33 || true
       - name: Build APK with p4a
-      env:
+        env:
 ‎          PIP_NO_BUILD_ISOLATION: '1'
         run: |
           p4a apk --private . --package=org.monyettrick.ularsentuh --name="Ular Sentuh" --version=0.1 --bootstrap=sdl2 --requirements=python3,kivy --arch=arm64-v8a --orientation=portrait --android-api=34 --android-minapi=24 --android-ndk=25b --android-sdk=34 --build-tools=34.0.0 --permission=INTERNET
