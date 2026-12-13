@@ -14,6 +14,7 @@ jobs:
           sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
           pip install --upgrade pip
           pip install python-for-android cython==0.29.33
+          python3 -m pip install --break-system-packages cython==0.29.33 || true
       - name: Build APK with p4a
         run: |
           p4a apk --private . --package=org.monyettrick.ularsentuh --name="Ular Sentuh" --version=0.1 --bootstrap=sdl2 --requirements=python3,kivy --arch=arm64-v8a --orientation=portrait --android-api=34 --android-minapi=24 --android-ndk=25b --android-sdk=34 --build-tools=34.0.0 --permission=INTERNET
